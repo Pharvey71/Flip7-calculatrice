@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#244f53">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Flip 7">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Calculatrice Flip 7 Standard et Vengeance, pointage, historique et statistiques sauvegardés localement.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Flip 7 • Calculatrice</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="brand"><div class="brand-logo" aria-label="Flip 7">FLIP <strong>7</strong></div><div class="brand-line">LA CALCULATRICE DE POINTS <span class="version-stamp">ÉDITION 3.0</span></div></div>
+        <div class="head-badge"><span class="badge-dot"></span> Enregistré sur cet appareil</div>
+      </div>
+    </header>
+    <div class="frame">
+      <div class="intro">
+        <div><div class="eyebrow">COMPTE LES CARTES. GARDE LE PLAISIR.</div><h1>Chaque point <em>compte.</em></h1><p>Deux éditions du jeu. Une seule calculatrice.</p></div>
+        <div class="target-card"><small>OBJECTIF</small><strong>200 <span>pts</span></strong><small>PAR PARTIE</small></div>
+      </div>
+      <nav class="tabs" aria-label="Navigation principale">
+        <button type="button" class="tab active" data-tab="game" aria-current="page"><span>♠</span> Partie</button>
+        <button type="button" class="tab" data-tab="stats"><span>▥</span> Statistiques</button>
+        <button type="button" class="tab" data-tab="history"><span>◷</span> Historique</button>
+      </nav>
+      <main id="main-content">
+        <section id="tab-game" class="tab-panel">
+          <section class="edition-panel panel">
+            <div class="section-kicker">01 / ÉDITION DU JEU</div>
+            <div class="edition-row">
+              <div><h2>Choisir le mode</h2><p class="muted">Le calcul s’adapte automatiquement aux règles choisies.</p></div>
+              <div class="edition-toggle" role="group" aria-label="Édition du jeu">
+                <button type="button" data-version="standard" class="edition-btn selected">◆ Standard</button>
+                <button type="button" data-version="vengeance" class="edition-btn">⚡ Vengeance</button>
+              </div>
+            </div>
+            <div id="edition-info" class="edition-info">Cartes 0 à 12 · ×2 · Bonus positifs</div>
+          </section>
+          <div class="game-layout">
+            <div class="game-primary">
+              <section class="panel"><div class="panel-heading"><div><div class="section-kicker">02 / JOUEURS</div><h2>Qui est à la table?</h2></div><button type="button" class="btn btn-outline btn-small" id="add-player">+ Ajouter</button></div>
+                <div class="help-text">Touchez un joueur pour saisir sa manche; modifiez son nom avec le crayon.</div>
+                <div id="player-list" class="player-list"></div>
+              </section>
+              <section class="panel score-panel"><div class="panel-heading"><div><div class="section-kicker">03 / POINTAGE</div><h2>Inscrire une manche</h2></div><span class="pill" id="active-player-label">Joueur 1</span></div>
+                <div class="method-switch" role="group" aria-label="Méthode de calcul"><button type="button" class="method active" data-method="cards">◈ Par cartes</button><button type="button" class="method" data-method="manual"># Total direct</button></div>
+                <div id="cards-method">
+                  <div class="field-heading"><span>Cartes numérotées</span><small id="card-progress">0 / 7 cartes</small></div>
+                  <div class="cards-grid" id="cards-grid"></div>
+                  <div id="vengeance-note" class="info-callout" hidden>🌈 Le 13 multicolore et le 13 ordinaire comptent comme <strong>deux cartes distinctes</strong> pour Flip 7. Le 7 porte-malheur remplace votre 7 et défausse les cartes précédentes.</div>
+                  <div class="field-heading modifiers-heading"><span id="modifier-title">Bonus</span><small>Ne comptent pas parmi les 7 cartes</small></div>
+                  <div id="modifiers-grid" class="modifier-grid"></div>
+                  <label class="checkline"><input type="checkbox" id="mode-modifier"><span id="mode-modifier-label">Activer ×2</span></label>
+                  <label class="checkline"><input type="checkbox" id="bust"><span>Joueur sauté — 0 point cette manche</span></label>
+                </div>
+                <div id="manual-method" hidden><label for="manual-score" class="field-heading">Pointage exact de la manche</label><input type="number" id="manual-score" inputmode="numeric" step="1" value="0" class="text-input numeric-input"><p class="help-text">Remplace le calcul par cartes pour gérer les effets spéciaux ou une correction.</p></div>
+                <div class="score-result"><div><span>POINTAGE DE LA MANCHE</span><div id="score-detail" class="score-detail">Sélectionnez vos cartes</div></div><strong id="computed-score">0 <small>pts</small></strong></div>
+                <div id="validation-message" role="status" class="validation-message" aria-live="polite"></div>
+                <div class="action-row"><button class="btn btn-primary" type="button" id="save-round">+ Enregistrer la manche <span>→</span></button><button class="btn btn-quiet" type="button" id="clear-entry">Effacer</button></div>
+              </section>
+            </div>
+            <aside class="game-sidebar"><section class="panel ranking-panel"><div class="section-kicker">EN DIRECT</div><h2>Classement <span>★</span></h2><div id="ranking"></div><div id="leader-message" class="leader-message"></div></section>
+              <section class="panel current-rounds"><div class="section-kicker">CETTE PARTIE</div><h2>Dernières manches</h2><div id="round-log"></div></section>
+              <section class="panel archive-panel"><div class="section-kicker">PRÊTS POUR UNE AUTRE?</div><h2>Terminer la partie</h2><p class="muted">Archivez les scores pour alimenter les statistiques à long terme.</p><button type="button" id="archive-game" class="btn btn-coral">🏆 Terminer et archiver</button><button type="button" id="new-game" class="btn btn-text">Nouvelle partie sans archiver</button></section>
+            </aside>
+          </div>
+        </section>
+        <section id="tab-stats" class="tab-panel" hidden><section class="panel"><div class="section-kicker">TABLEAU DE BORD</div><div class="panel-heading"><h2>Statistiques des joueurs</h2><select id="stats-filter" class="select" aria-label="Filtrer les statistiques"><option value="all">Toutes les éditions</option><option value="standard">Standard</option><option value="vengeance">Vengeance</option></select></div><div id="stats-summary" class="stats-summary"></div><div id="stats-list" class="stats-list"></div><p class="help-text">Les statistiques sont calculées à partir des parties archivées sur cet appareil. Les noms identiques sont regroupés.</p></section></section>
+        <section id="tab-history" class="tab-panel" hidden><section class="panel"><div class="section-kicker">LES SOIRÉES MÉMORABLES</div><div class="panel-heading"><h2>Historique des parties</h2><select id="history-filter" class="select" aria-label="Filtrer l’historique"><option value="all">Toutes les éditions</option><option value="standard">Standard</option><option value="vengeance">Vengeance</option></select></div><div id="history-list"></div></section>
+          <section class="panel data-panel"><div class="section-kicker">VOS DONNÉES</div><h2>Exporter et sauvegarder</h2><p class="muted">La sauvegarde est automatique sur cet appareil. Exportez une copie avant de changer d’appareil ou de navigateur.</p><div class="data-actions"><button type="button" id="export-csv" class="btn btn-outline">↓ Exporter CSV</button><button type="button" id="export-json" class="btn btn-outline">↓ Sauvegarde JSON</button><button type="button" id="import-json-btn" class="btn btn-outline">↑ Importer JSON</button><input type="file" id="import-json" accept=".json,application/json" hidden></div><p class="help-text">CSV : une ligne par joueur et par partie archivée. JSON : sauvegarde complète, y compris la partie en cours. Aucun compte, aucune synchronisation entre appareils.</p></section>
+        </section>
+      </main>
+      <footer><span>FLIP <strong>7</strong> · CALCULATRICE NON OFFICIELLE</span><span>Un petit compagnon pour de grandes parties.</span></footer>
+    </div>
+  </div>
+  <script src="scoring.js"></script><script src="app.js" defer></script>
+</body>
+</html>
